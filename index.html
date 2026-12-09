@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+  <title>Gingerbread Village | Guildmas practice</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      color: #30241f;
+      background: #f7f0e3;
+      font: 100%/1.55 system-ui, sans-serif;
+    }
+    body { margin: 0 auto; max-width: 72rem; padding: clamp(1rem, 4vw, 3rem); }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.15; }
+    h1 { font-size: clamp(2.25rem, 7vw, 4.75rem); margin: .15em 0; }
+    h2 { margin: .35rem 0; font-size: 1.5rem; }
+    p { margin: .5rem 0; }
+    a { color: #713944; text-underline-offset: .21em; }
+    :focus-visible, [tabindex="-1"]:focus { outline: 3px solid #1e5671; outline-offset: 4px; }
+    [tabindex="-1"] { scroll-margin-block: 1rem; }
+    .eyebrow, .stop { font-size: .8rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    header { border-block: 1px solid #b89d86; padding: 1.5rem 0; }
+    nav { margin: 1.5rem 0; }
+    nav ol { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; margin: .5rem 0; padding-inline-start: 1.5rem; }
+    a { display: inline-block; padding-block: .25rem; }
+    .village { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    article { background: #fffcf6; border: 1px solid #b89d86; border-radius: 1rem; min-width: 0; }
+    .scene {
+      height: 10rem; display: grid; place-items: end center; border-radius: .95rem .95rem 0 0;
+      background: radial-gradient(circle at 18% 22%, #fffcf6 0 4px, transparent 5px),
+                  radial-gradient(circle at 82% 34%, #fffcf6 0 5px, transparent 6px),
+                  linear-gradient(#d7e8e6 78%, #f4faf8 78%);
+      padding-bottom: 1rem;
+    }
+    .bakery { background-color: #f3dccb; --roof: #803d4b; --door: #773646; }
+    .shed { --roof: #48665a; --door: #284f45; }
+    .house {
+      position: relative; width: 6rem; height: 4.2rem;
+      background: #ad693f; border: .28rem solid #fff5e4; border-radius: .25rem;
+    }
+    .house::before {
+      content: ""; position: absolute; inset: -3.25rem -.9rem auto; height: 3.45rem;
+      background: linear-gradient(var(--roof, #714633) 81%, #fff5e4 81%);
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+    .house::after {
+      content: ""; position: absolute; inset: auto 0 0; margin: auto; width: 1.5rem;
+      height: 2.4rem; background: var(--door, #573c2c); border: .18rem solid #fff5e4;
+      border-bottom: 0; border-radius: .75rem .75rem 0 0;
+    }
+    .details { padding: 1.1rem 1.25rem 1.25rem; }
+    .inventory { padding-block: .55rem; border-bottom: 1px solid #d9c6b5; }
+    .step-links { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; margin-top: .65rem; }
+    footer { margin-top: 1.5rem; }
+    @media (max-width: 49rem) { .village { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Guildmas practice · Winter field guide</p>
+    <h1>Gingerbread Village</h1>
+    <p>Three stops before the snow-day workshop opens. All inventory is fictional.</p>
+  </header>
+  <main>
+    <nav aria-labelledby="map">
+      <h2 id="map" tabindex="-1">Tour map</h2>
+      <p>Use Tab and Shift+Tab to move between links. Press Enter to visit a stop.</p>
+      <ol>
+        <li><a href="#frosting">Frosting House</a></li>
+        <li><a href="#cookies">Cookie Bakery</a></li>
+        <li><a href="#labels">Signpost Shed</a></li>
+      </ol>
+    </nav>
+    <div class="village">
+      <article aria-labelledby="frosting">
+        <div class="scene" aria-hidden="true"><span class="house"></span></div>
+        <div class="details">
+          <p class="stop">Stop 01 / 03</p>
+          <h2 id="frosting" tabindex="-1">Frosting House</h2>
+          <p>The roof trim is piped. The workshop still needs icing.</p>
+          <p class="inventory"><strong>Icing: 4 of 6 bags.</strong> 2 short.</p>
+          <!-- Intentional Guildmas test defect: this link skips the bakery. -->
+          <div class="step-links"><a href="#map">Tour map</a><a href="#labels">Next: Bakery</a></div>
+        </div>
+      </article>
+      <article aria-labelledby="cookies">
+        <div class="scene bakery" aria-hidden="true"><span class="house"></span></div>
+        <div class="details">
+          <p class="stop">Stop 02 / 03</p>
+          <h2 id="cookies" tabindex="-1">Cookie Bakery</h2>
+          <p>The last tray is out of the oven. There are cookies to spare.</p>
+          <p class="inventory"><strong>Cookies: 24 of 20.</strong> 4 extra.</p>
+          <div class="step-links"><a href="#frosting">Back: Frosting</a><a href="#labels">Next: Shed</a></div>
+        </div>
+      </article>
+      <article aria-labelledby="labels">
+        <div class="scene shed" aria-hidden="true"><span class="house"></span></div>
+        <div class="details">
+          <p class="stop">Stop 03 / 03</p>
+          <h2 id="labels" tabindex="-1">Signpost Shed</h2>
+          <p>The signpost is ready, but its workshop label is missing.</p>
+          <p class="inventory"><strong>Labels: 0 of 1.</strong> 1 short.</p>
+          <div class="step-links"><a href="#cookies">Back: Bakery</a><a href="#map">Finish: Tour map</a></div>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer><strong>Workshop status:</strong> Add 2 icing bags and 1 label before opening.</footer>
+</body>
+</html>
